@@ -1,34 +1,30 @@
 import java.util.Scanner;
-
 public class Main {
-    public static void main(String[] args) {
-        int totalSpaces = 20;
-        int availableSpaces = 20;
-        int occupiedSpaces = 0;
-        boolean running = true;
-
-        Scanner input = new Scanner(System.in);
-
-        do {
-            System.out.println("Smart Parking System");
-            System.out.println();
-            System.out.println("1. Park a Car");
-            System.out.println("2. Remove a Car");
-            System.out.println("3. Calculate Parking Fee");
-            System.out.println("4. Display Parking Status");
-            System.out.println("5. Daily Parking Reports");
-            System.out.println("6. Exit");
-
-            System.out.print("Enter your option: ");
-            int option = input.nextInt();
-
+public static void main(String[] args) {
+int totalSpaces = 20;
+int availableSpaces = 20;
+int occupiedSpaces = 0;
+boolean running = true;
+Scanner input = new Scanner(System.in);
+//displaying the main menu
+do {
+     System.out.println("===== Smart Parking System =====");
+     System.out.println();
+     System.out.println("1. Park a Car");
+     System.out.println("2. Remove a Car");
+     System.out.println("3. Calculate Parking Fee");
+     System.out.println("4. Display Parking Status");
+     System.out.println("5. Daily Parking Reports");
+     System.out.println("6. Exit");
+     //asking the user to enter their option and taking it   
+     System.out.print("Enter your option: ");
+    int option = input.nextInt();
             switch (option) {
                 case 1:
                     if (availableSpaces > 0) {
                         input.nextLine();
                         System.out.print("Enter car plate number: ");
                         String plateNumber = input.nextLine();
-
                         availableSpaces--;
                         occupiedSpaces++;
                         System.out.println("Car parked successfully!");
@@ -41,7 +37,6 @@ public class Main {
                     if (occupiedSpaces > 0) {
                         System.out.print("Enter parking duration in hours: ");
                         int hours = input.nextInt();
-
                         if (hours > 0) {
                             double fee = calculateFee(hours);
                             availableSpaces++;
@@ -58,7 +53,6 @@ public class Main {
                 case 3:
                     System.out.print("Enter number of parking hours: ");
                     int hours = input.nextInt();
-
                     if (hours > 0) {
                         calculateFee(hours);
                     } else {
@@ -76,14 +70,11 @@ public class Main {
                 case 5:
                     System.out.print("Enter the number of cars that used the parking today: ");
                     int carCount = input.nextInt();
-
                     if (carCount > 0) {
-                        double totalRevenue = 0.0;
-
+                        double totalRevenue = 0;
                         for (int i = 1; i <= carCount; i++) {
                             System.out.print("Enter parking hours for car " + i + ": ");
                             int carHours = input.nextInt();
-
                             if (carHours > 0) {
                                 double carFee = calculateFee(carHours);
                                 System.out.println("Parking Fee for car " + i + ": " + carFee + " EGP");
@@ -108,28 +99,18 @@ public class Main {
                     System.out.println("Invalid option");
                     break;
             }
-
-            System.out.println();
         } while (running);
-
-        input.close();
     }
-
+    //calculateFee method 
     public static double calculateFee(int hours) {
-        if (hours <= 0) {
-            System.out.println("Invalid hours! Hours must be greater than zero.");
-            return 0.0;
-        }
-
         double fee;
-        if (hours <= 2) {
+        if (hours >= 1 && hours <= 2) {
             fee = 20.0;
-        } else if (hours <= 5) {
+        } else if (hours >= 3 && hours <= 5) {
             fee = 40.0;
-        } else {
+        } else if (hours > 5){
             fee = 60.0;
         }
-
         System.out.println("Calculated Parking Fee: " + fee + " EGP");
         return fee;
     }
